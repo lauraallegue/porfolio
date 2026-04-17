@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Laura Allegue — Periodista deportiva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0d0d10; --bg2: #141417; --card: #1a1a20; --line: #2a2a32;
+      --text: #e8e5de; --muted: #8a8792; --accent: #c8a96e; --accent2: #7ec8c8; --r: 16px;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Inter", sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; font-size: 16px; }
+    img { display: block; max-width: 100%; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 7vw; height: 64px;
+      background: rgba(13,13,16,.88); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-logo { font-family: "Playfair Display", serif; font-size: 1.35rem; letter-spacing: .05em; color: var(--accent); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { color: var(--muted); font-size: .85rem; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; transition: color .2s; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-cta { background: var(--accent) !important; color: #0d0d10 !important; padding: 8px 20px; border-radius: 999px; font-weight: 600 !important; }
+
+    /* HERO */
+    #inicio {
+      min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; padding: 96px 7vw 64px; gap: 64px;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(200,169,110,.1); border: 1px solid rgba(200,169,110,.28);
+      color: var(--accent); padding: 6px 16px; border-radius: 999px;
+      font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em;
+      margin-bottom: 22px;
+    }
+    .hero-eyebrow i { width: 5px; height: 5px; background: var(--accent); border-radius: 50%; display: inline-block; }
+    .hero h1 { font-family: "Playfair Display", serif; font-size: clamp(2.6rem, 4.5vw, 4.8rem); line-height: 1.06; margin-bottom: 22px; }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+    .hero p { color: var(--muted); font-size: 1.05rem; max-width: 480px; margin-bottom: 34px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { padding: 12px 26px; border-radius: 999px; font-weight: 600; font-size: .92rem; cursor: pointer; transition: .2s; }
+    .btn-primary { background: var(--accent); color: #0d0d10; }
+    .btn-primary:hover { opacity: .82; text-decoration: none; }
+    .btn-ghost { border: 1px solid var(--line); color: var(--text); background: transparent; }
+    .btn-ghost:hover { border-color: var(--muted); text-decoration: none; }
+    .hero-img-wrap { position: relative; display: flex; justify-content: center; }
+    .hero-img-wrap::before {
+      content: ""; position: absolute; inset: -24px;
+      background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(200,169,110,.16), transparent 70%);
+    }
+    .hero-photo {
+      position: relative; z-index: 1; width: min(330px, 78vw);
+      aspect-ratio: 4/5; object-fit: cover; object-position: top;
+      border-radius: 22px; border: 1px solid var(--line);
+      box-shadow: 0 40px 90px rgba(0,0,0,.55);
+    }
+    .hero-badge {
+      position: absolute; bottom: -18px; right: 4px; z-index: 2;
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--r); padding: 14px 18px; font-size: .82rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,.4);
+    }
+    .hero-badge strong { display: block; font-size: 1.45rem; color: var(--accent); line-height: 1; }
+
+    /* SECTIONS */
+    section { padding: 92px 7vw; }
+    .sec-label {
+      display: flex; align-items: center; gap: 12px;
+      color: var(--accent); font-size: .8rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .12em; margin-bottom: 10px;
+    }
+    .sec-label::after { content: ""; flex: 1; max-width: 50px; height: 1px; background: var(--accent); opacity: .5; }
+    .sec-title { font-family: "Playfair Display", serif; font-size: clamp(1.75rem, 3vw, 2.7rem); line-height: 1.15; margin-bottom: 8px; }
+    .sec-sub { color: var(--muted); max-width: 540px; margin-bottom: 44px; }
+    hr.div { border: none; border-top: 1px solid var(--line); margin: 0 7vw; }
+
+    /* PROJECTS */
+    .proj-grid { display: grid; grid-template-columns: 1fr; gap: 22px; }
+    .proj-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .proj-card:hover { transform: translateY(-7px); box-shadow: 0 32px 64px rgba(0,0,0,.45); }
+    .proj-card.big { flex-direction: row; }
+    .proj-img { width: 100%; height: 230px; object-fit: cover; }
+    .proj-card.big .proj-img { width: 44%; height: auto; min-height: 310px; flex: 0 0 44%; }
+    .proj-body { padding: 26px 26px 22px; display: flex; flex-direction: column; gap: 8px; }
+    .tag {
+      display: inline-block;
+      background: rgba(200,169,110,.1); border: 1px solid rgba(200,169,110,.22);
+      color: var(--accent); font-size: .74rem; padding: 3px 11px;
+      border-radius: 999px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em;
+      align-self: flex-start;
+    }
+    .proj-body h3 { font-family: "Playfair Display", serif; font-size: 1.35rem; }
+    .proj-body p { color: var(--muted); font-size: .9rem; flex: 1; line-height: 1.6; }
+    .proj-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+    .lp {
+      border: 1px solid var(--line); color: var(--text);
+      padding: 7px 15px; border-radius: 999px; font-size: .82rem; font-weight: 500; transition: .2s;
+    }
+    .lp:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+    /* EXPERIENCE */
+    .exp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .exp-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--r);
+      overflow: hidden; transition: border-color .3s, transform .3s;
+    }
+    .exp-card:hover { border-color: var(--accent); transform: translateY(-5px); }
+    .exp-img { width: 100%; height: 180px; object-fit: cover; }
+    .exp-body { padding: 20px 22px 18px; }
+    .exp-org { font-size: .76rem; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .09em; margin-bottom: 6px; }
+    .exp-card h3 { font-family: "Playfair Display", serif; font-size: 1.15rem; margin-bottom: 8px; }
+    .exp-card p { color: var(--muted); font-size: .88rem; margin-bottom: 14px; line-height: 1.58; }
+
+    .exp-date { font-size: .76rem; color: var(--muted); margin-bottom: 6px; font-weight: 500; }
+
+    /* ABOUT */
+    #sobre-mi .inner { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; align-items: start; }
+    .about-photo { width: 100%; border-radius: 20px; border: 1px solid var(--line); aspect-ratio: 3/4; object-fit: cover; object-position: top; }
+    .sb { margin-bottom: 26px; }
+    .sb h4 { font-size: .78rem; color: var(--accent); text-transform: uppercase; letter-spacing: .1em; font-weight: 700; margin-bottom: 10px; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .sk { background: var(--bg2); border: 1px solid var(--line); padding: 6px 14px; border-radius: 999px; font-size: .85rem; }
+    .lang-row { display: flex; gap: 14px; flex-wrap: wrap; }
+    .lang-b { background: var(--bg2); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 16px; text-align: center; flex: 1; min-width: 90px; }
+    .lang-b strong { display: block; font-size: .95rem; margin-bottom: 3px; }
+    .lang-b span { color: var(--muted); font-size: .78rem; }
+    .edu-list { list-style: none; display: flex; flex-direction: column; gap: 0; }
+    .edu-list li { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .edu-year { color: var(--accent); font-size: .82rem; font-weight: 700; padding-top: 2px; }
+    .edu-desc h4 { font-size: .95rem; font-weight: 600; margin-bottom: 3px; }
+    .edu-desc p { color: var(--muted); font-size: .86rem; }
+    .about-text { color: var(--muted); font-size: .96rem; margin-bottom: 30px; line-height: 1.7; }
+    .tools-grid { display: flex; flex-direction: column; gap: 14px; }
+    .tool-category { background: var(--bg2); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px; transition: border-color .3s; }
+    .tool-category:hover { border-color: rgba(200,169,110,.45); }
+    .tool-cat-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .tool-cat-header strong { font-size: .9rem; color: var(--text); text-transform: uppercase; letter-spacing: .07em; }
+    .tool-icon { font-size: 1.1rem; }
+    .tool-cat-desc { color: var(--muted); font-size: .87rem; line-height: 1.6; margin: 0; }
+    .sk-inline { background: rgba(200,169,110,.1); border: 1px solid rgba(200,169,110,.22); color: var(--accent); padding: 1px 9px; border-radius: 999px; font-size: .83rem; font-weight: 600; white-space: nowrap; }
+    /* MODAL GALLERY */
+    .modal-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px; }
+    .modal-gallery img { width: 100%; border-radius: 10px; border: 1px solid var(--line); object-fit: cover; aspect-ratio: 3/4; cursor: pointer; transition: opacity .2s; }
+    .modal-gallery img:hover { opacity: .82; }
+
+    .image-lightbox {
+      display: none; position: fixed; inset: 0; z-index: 300;
+      background: rgba(0,0,0,.88); backdrop-filter: blur(6px);
+      align-items: center; justify-content: center; padding: 32px;
+    }
+    .image-lightbox.open { display: flex; }
+    .image-lightbox img {
+      max-width: min(100%, 1100px); max-height: calc(100vh - 80px);
+      border-radius: 18px; border: 1px solid var(--line);
+      box-shadow: 0 30px 80px rgba(0,0,0,.55);
+      object-fit: contain; background: #111;
+    }
+    .image-lightbox-close {
+      position: absolute; top: 18px; right: 22px;
+      background: rgba(0,0,0,.55); border: 1px solid var(--line);
+      color: var(--text); width: 40px; height: 40px;
+      border-radius: 50%; font-size: 1.2rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: .2s;
+    }
+    .image-lightbox-close:hover { background: var(--accent); color: #0d0d10; }
+
+    /* CONTACT */
+    #contacto { background: var(--bg2); border-top: 1px solid var(--line); border-radius: 28px 28px 0 0; padding-bottom: 60px; }
+    .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 900px; }
+    .ci { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 22px; }
+    .ci label { display: block; color: var(--muted); font-size: .76rem; text-transform: uppercase; letter-spacing: .09em; margin-bottom: 5px; }
+    .ci a, .ci span { font-size: .96rem; font-weight: 500; color: var(--text); }
+    .ci a:hover { color: var(--accent); text-decoration: none; }
+
+    footer { background: var(--bg2); text-align: center; padding: 22px 7vw; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity .55s ease, transform .55s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* MODAL */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,0,0,.78); backdrop-filter: blur(7px);
+      align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: var(--card); border: 1px solid var(--line); border-radius: 24px;
+      max-width: 780px; width: 100%; max-height: 90vh; overflow-y: auto;
+      position: relative; box-shadow: 0 40px 100px rgba(0,0,0,.65);
+    }
+    .modal-hero { width: 100%; height: 290px; object-fit: cover; border-radius: 22px 22px 0 0; }
+    .modal-content { padding: 32px 38px 38px; }
+    .modal-content .tag { margin-bottom: 14px; }
+    .modal-content h2 { font-family: "Playfair Display", serif; font-size: 2rem; margin-bottom: 18px; }
+    .modal-content p { color: var(--muted); font-size: .96rem; line-height: 1.74; margin-bottom: 14px; }
+    .modal-content strong { color: var(--text); }
+    .modal-close {
+      position: absolute; top: 16px; right: 20px;
+      background: rgba(0,0,0,.55); border: 1px solid var(--line);
+      color: var(--text); width: 38px; height: 38px;
+      border-radius: 50%; font-size: 1.15rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 10; transition: .2s;
+    }
+    .modal-close:hover { background: var(--accent); color: #0d0d10; }
+    .modal-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
+    button.lp {
+      background: none; font-family: "Inter", sans-serif;
+      border: 1px solid var(--line); color: var(--text);
+      padding: 7px 15px; border-radius: 999px; font-size: .82rem;
+      font-weight: 500; transition: .2s; cursor: pointer;
+    }
+    button.lp:hover { border-color: var(--accent); color: var(--accent); }
+
+    @media (max-width: 900px) {
+      #inicio { grid-template-columns: 1fr; padding-top: 110px; }
+      .hero-img-wrap { order: -1; }
+      .hero-photo { width: 200px; aspect-ratio: 1; border-radius: 50%; }
+      .hero-badge { display: none; }
+      .proj-grid, .exp-grid { grid-template-columns: 1fr; }
+      .proj-card.big { flex-direction: column; }
+      .proj-card.big .proj-img { width: 100%; }
+      #sobre-mi .inner { grid-template-columns: 1fr; }
+      .about-photo { max-width: 240px; aspect-ratio: 1; border-radius: 50%; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">L · A</span>
+  <ul class="nav-links">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#sobre-mi">Sobre mí</a></li>
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#experiencia">Experiencia</a></li>
+    <li><a href="#contacto" class="nav-cta">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="inicio">
+  <div class="hero">
+    <div class="hero-eyebrow"><i></i>Periodista deportiva · Ferrol, Galicia</div>
+    <h1>Laura<br /><em>Allegue</em><br />Villares</h1>
+    <p>Cuarto año de Periodismo en la USC. Especializada en deportes, reportaje cultural y producción de contenidos audiovisuales. Apasionada del fútbol y del territorio gallego.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="#proyectos">Ver proyectos</a>
+      <a class="btn btn-ghost" href="#contacto">Contactar</a>
+    </div>
+  </div>
+  <div class="hero-img-wrap">
+    <img class="hero-photo" src="perfil.jpg" alt="Laura Allegue Villares" />
+    <div class="hero-badge"><strong>4º</strong>Grado en Periodismo<br />Univ. Santiago de Compostela</div>
+  </div>
+</section>
+
+<hr class="div" />
+
+<!-- SOBRE MÍ -->
+<section id="sobre-mi">
+  <div class="inner">
+    <div>
+      <img class="about-photo reveal" src="https://static.wixstatic.com/media/9e9951_e48695d915ad4edbb0fe40bb68c3ede5~mv2.jpeg/v1/fill/w_600,h_800,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/9e9951_e48695d915ad4edbb0fe40bb68c3ede5~mv2.jpeg" alt="Laura Allegue Villares" />
+    </div>
+    <div>
+      <div class="sec-label">Quién soy</div>
+      <h2 class="sec-title">Sobre mí</h2>
+      <p class="about-text">Soy Laura Allegue Villares, de Ferrol. Apasionada del periodismo y especialmente del ámbito deportivo. Actualmente curso 4.º del Grado en Periodismo en la USC. He adquirido experiencia en redacción, gestión de contenidos digitales y locución. Mi objetivo es especializarme en periodismo deportivo, informando con rigor y creatividad.</p>
+
+      <div class="sb reveal">
+        <h4>Formación</h4>
+        <ul class="edu-list">
+          <li>
+            <span class="edu-year">2022 — hoy</span>
+            <div class="edu-desc"><h4>Grado en Periodismo</h4><p>Universidad de Santiago de Compostela</p></div>
+          </li>
+          <li>
+            <span class="edu-year">2016 — 2022</span>
+            <div class="edu-desc"><h4>ESO y Bachillerato bilingüe</h4><p>IES Canido, Ferrol — 3 asignaturas en inglés</p></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sb reveal" style="margin-top:24px;">
+        <h4>Idiomas</h4>
+        <div class="lang-row">
+          <div class="lang-b"><strong>Español</strong><span>Nativo</span></div>
+          <div class="lang-b"><strong>Gallego</strong><span>Celga 4</span></div>
+          <div class="lang-b"><strong>Inglés</strong><span>B2 · Cambridge</span></div>
+        </div>
+      </div>
+
+      <div class="sb reveal" style="margin-top:24px;">
+        <h4>Herramientas que manejo</h4>
+        <div class="tools-grid">
+          <div class="tool-category">
+            <div class="tool-cat-header"><span class="tool-icon">✍️</span><strong>Redacción</strong></div>
+            <p class="tool-cat-desc">Cuento con experiencia en <span class="sk-inline">Microsoft Word</span>, garantizando claridad, corrección y estructura en los contenidos escritos.</p>
+          </div>
+          <div class="tool-category">
+            <div class="tool-cat-header"><span class="tool-icon">🌐</span><strong>Webmaster</strong></div>
+            <p class="tool-cat-desc">Para la creación y gestión de páginas web utilizo <span class="sk-inline">Wix</span>, desarrollando espacios digitales funcionales y visualmente atractivos.</p>
+          </div>
+          <div class="tool-category">
+            <div class="tool-cat-header"><span class="tool-icon">🎨</span><strong>Edición y diseño</strong></div>
+            <p class="tool-cat-desc">Manejo herramientas de diseño y edición como <span class="sk-inline">Canva</span>, <span class="sk-inline">Postermywall</span> y <span class="sk-inline">Picsart</span>. Para vídeo uso <span class="sk-inline">CapCut</span> y para audio <span class="sk-inline">Audacity</span>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div" />
+
+<!-- PROYECTOS -->
+<section id="proyectos">
+  <div class="sec-label">Trabajo académico y personal</div>
+  <h2 class="sec-title">Proyectos</h2>
+  <p class="sec-sub">Reportajes, investigaciones y webs desarrollados a lo largo de la carrera.</p>
+
+  <div class="proj-grid">
+
+    <article class="proj-card big reveal">
+      <img class="proj-img" src="https://static.wixstatic.com/media/9e9951_7ea061e61793407c8fa0681e892ea060~mv2.png/v1/fill/w_900,h_640,al_c,q_85,enc_avif,quality_auto/Captura%20de%20pantalla%202025-12-16%20193842.png" alt="Los aficionados gallegos" />
+      <div class="proj-body">
+        <span class="tag">Redacción · Documentación</span>
+        <h3>Los aficionados gallegos</h3>
+        <p>Reportaje en profundidad sobre el sentimiento de pertenencia de la afición gallega al fútbol como expresión de identidad cultural e histórica. Analiza clubes emblemáticos como el Deportivo, el Celta, el Racing de Ferrol y el CD Lugo, con testimonios de peñas de distintas generaciones.</p>
+        <div class="proj-links">
+          <button class="lp" onclick="openModal('modal-aficionados')">Ver proyecto</button>
+          <a class="lp" href="https://drive.google.com/file/d/1mCBLQ6QKWFPQgRiryjW1ok4s0Ewx7GFH/view?usp=sharing" target="_blank">Documento completo</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj-card big reveal">
+      <img class="proj-img" src="https://static.wixstatic.com/media/9e9951_2b179c603b824cb582a3bb2a71e00ab3~mv2.jpg/v1/fill/w_800,h_480,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/20241123_165641.jpg" alt="Las Meninas de Canido" />
+      <div class="proj-body">
+        <span class="tag">Redacción · Fotografía</span>
+        <h3>Las Meninas de Canido</h3>
+        <p>Reportaje digital sobre el arte urbano de Canido, Ferrol. Del barrio abandonado al referente cultural: cómo la creatividad y la participación vecinal transformaron una comunidad entera.</p>
+        <div class="proj-links">
+          <button class="lp" onclick="openModal('modal-meninas')">Ver proyecto</button>
+          <a class="lp" href="https://canidomeninas.wixsite.com/misitio" target="_blank">Web completa</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj-card big reveal">
+      <img class="proj-img" src="https://static.wixstatic.com/media/9e9951_6f1ebdd3e8c2461294abeccf7e46371a~mv2.jpg/v1/fill/w_800,h_480,al_c,q_85,enc_avif,quality_auto/IMG_20250427_200142_295.jpg" alt="El BBCA" />
+      <div class="proj-body">
+        <span class="tag">Redacción · Webmaster</span>
+        <h3>El BBCA</h3>
+        <p>Trabajo periodístico sobre el Baloncesto Base Costa Ártabra, con foco en el equipo senior femenino. Combina entrevistas, storytelling visual y análisis histórico del impacto social del club en Galicia.</p>
+        <div class="proj-links">
+          <button class="lp" onclick="openModal('modal-bbca')">Ver proyecto</button>
+          <a class="lp" href="https://lauraalleguevillar.wixsite.com/bbca" target="_blank">Web completa</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj-card big reveal">
+      <img class="proj-img" src="https://static.wixstatic.com/media/9e9951_942505767fe74945b0718f6801cae1d9~mv2.jpg/v1/fill/w_800,h_480,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/bosques-gallegos-Monte-Aloia.jpg" alt="Ferro, fío e fuste" />
+      <div class="proj-body">
+        <span class="tag">Fotografía · Montaje · Redacción</span>
+        <h3>Ferro, fío e fuste</h3>
+        <p>Proyecto cultural digital que rescata y preserva los oficios tradicionales de Galicia: agricultura, ganadería, marisquería y artesanía. Archivo de memoria colectiva y patrimonio cultural inmaterial.</p>
+        <div class="proj-links">
+          <button class="lp" onclick="openModal('modal-ferro')">Ver proyecto</button>
+          <a class="lp" href="https://georgeprimevideo.wixsite.com/ferrofioefuste" target="_blank">Web completa</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<hr class="div" />
+
+<!-- EXPERIENCIA -->
+<section id="experiencia">
+  <div class="sec-label">Trayectoria profesional</div>
+  <h2 class="sec-title">Experiencia</h2>
+  <p class="sec-sub">Colaboraciones en medios digitales, radio y prensa escrita, con foco en periodismo deportivo y actualidad gallega.</p>
+
+  <div class="exp-grid">
+
+    <article class="exp-card reveal">
+      <img class="exp-img" src="tiempo-extra.png" alt="Tiempo Extra" />
+      <div class="exp-body">
+        <div class="exp-org">Tiempo Extra</div>
+        <div class="exp-date">2024 — Actualidad</div>
+        <h3>Análisis y contenidos digitales de fútbol</h3>
+        <p>Colaboración continua con un medio digital especializado en fútbol. Análisis de jugadores, partidos y equipos de Primera y Segunda División, con especial atención a futbolistas emergentes y candidatos a premios individuales.</p>
+        <button class="lp" onclick="openModal('modal-tiempo-extra')">Leer más</button>
+      </div>
+    </article>
+
+    <article class="exp-card reveal">
+      <img class="exp-img" src="radio-marca.png" alt="Radio Marca Coruña" />
+      <div class="exp-body">
+        <div class="exp-org">Radio Marca Coruña</div>
+        <div class="exp-date">Junio 2025 — Octubre 2025</div>
+        <h3>Analista deportiva en antena</h3>
+        <p>Intervenciones periódicas como analista del Racing de Ferrol: seguimiento de la pretemporada, valoración del mercado de fichajes y análisis táctico de los partidos dentro de la programación deportiva de la emisora.</p>
+        <button class="lp" onclick="openModal('modal-radio-marca')">Leer más</button>
+      </div>
+    </article>
+
+    <article class="exp-card reveal">
+      <img class="exp-img" src="voz-galicia.png" alt="La Voz de Galicia" />
+      <div class="exp-body">
+        <div class="exp-org">La Voz de Galicia · Ferrol</div>
+        <div class="exp-date">Verano 2025</div>
+        <h3>Reportajes y entrevistas</h3>
+        <p>Cobertura en las secciones de Deportes y Local: reportajes en profundidad, entrevistas y crónicas sobre el Racing de Ferrol y la vida social, cultural y económica de Ferrol y su comarca.</p>
+        <button class="lp" onclick="openModal('modal-voz-galicia')">Leer más</button>
+      </div>
+    </article>
+
+    <article class="exp-card reveal">
+      <img class="exp-img" src="https://static.wixstatic.com/media/9e9951_1e9f2fec693a4b81809f3cdd62a96560~mv2.jpg/v1/crop/x_0,y_12,w_200,h_181/fill/w_280,h_251,al_c,lg_1,q_80,enc_avif,quality_auto/OIP.jpg" alt="Quincemil" style="object-fit: contain; background: #fff; padding: 10px;" />
+      <div class="exp-body">
+        <div class="exp-org">Quincemil</div>
+        <div class="exp-date">Febrero 2026 — Actualidad</div>
+        <h3>Redactora de actualidad local</h3>
+        <p>Colaboración con el periódico digital gallego elaborando noticias y contenidos informativos sobre la comarca de Ferrolterra: municipios, sociedad, sucesos, política local y eventos de interés comarcal.</p>
+        <button class="lp" onclick="openModal('modal-quincemil')">Leer más</button>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="sec-label">Hablemos</div>
+  <h2 class="sec-title">Contacto</h2>
+  <p class="sec-sub">¿Tienes un proyecto, alguna duda o propuesta de colaboración? No dudes en escribirme.</p>
+  <div class="contact-grid">
+    <div class="ci"><label>Email</label><a href="mailto:lauraalleguevillares@gmail.com">lauraalleguevillares@gmail.com</a></div>
+    <div class="ci">
+      <label>Redes</label>
+      <div style="display: flex; gap: 16px; margin-top: 4px;">
+        <a href="https://www.instagram.com/lauraallegue_/" target="_blank" aria-label="Instagram">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+        </a>
+        <a href="https://x.com/lauraallegue_" target="_blank" aria-label="Twitter">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16z"></path><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path></svg>
+        </a>
+      </div>
+    </div>
+    <div class="ci"><label>Ubicación</label><span>Ferrol, Galicia, España</span></div>
+  </div>
+</section>
+
+<footer>
+  <p>Laura Allegue Villares · Periodista deportiva · 2026</p>
+</footer>
+
+<!-- ===================== MODALES PROYECTOS ===================== -->
+
+<!-- Modal: Los aficionados gallegos -->
+<div class="modal-overlay" id="modal-aficionados" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('modal-aficionados')" aria-label="Cerrar">✕</button>
+    <img class="modal-hero" src="https://static.wixstatic.com/media/9e9951_7ea061e61793407c8fa0681e892ea060~mv2.png/v1/fill/w_900,h_640,al_c,q_85,enc_avif,quality_auto/Captura%20de%20pantalla%202025-12-16%20193842.png" alt="Los aficionados gallegos" />
+    <div class="modal-content">
+      <span class="tag">Redacción · Documentación</span>
+      <h2>Los aficionados gallegos</h2>
+      <p>Reportaje en profundidad sobre el sentimiento de pertenencia de la afición gallega al fútbol como expresión de identidad cultural e histórica. El trabajo analiza clubes emblemáticos — <strong>Deportivo de A Coruña, Celta de Vigo, Racing de Ferrol y CD Lugo</strong> — a través del tiempo, cruzando datos históricos con testimonios directos de peñas de distintas generaciones.</p>
+      <p>La investigación recorre la memoria colectiva de las gradas gallegas: cómo el fútbol actúa como hilo conductor de comunidades, cómo el ascenso o el descenso de un equipo mueve la economía y la identidad de toda una comarca, y qué papel han jugado estos clubes en la construcción del imaginario cultural de Galicia.</p>
+      <p>El reportaje combina <strong>entrevistas de largo aliento</strong> con aficionados históricos, análisis documental y cobertura de partido, ofreciendo una mirada periodística comprometida con el territorio.</p>
+      <div class="modal-links">
+        <a class="lp" href="https://drive.google.com/file/d/1mCBLQ6QKWFPQgRiryjW1ok4s0Ewx7GFH/view?usp=sharing" target="_blank">Documento completo</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Las Meninas de Canido -->
+<div class="modal-overlay" id="modal-meninas" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('modal-meninas')" aria-label="Cerrar">✕</button>
+    <img class="modal-hero" src="https://static.wixstatic.com/media/9e9951_2b179c603b824cb582a3bb2a71e00ab3~mv2.jpg/v1/fill/w_800,h_480,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/20241123_165641.jpg" alt="Las Meninas de Canido" />
+    <div class="modal-content">
+      <span class="tag">Redacción · Fotografía</span>
+      <h2>Las Meninas de Canido</h2>
+      <p>Reportaje digital sobre la transformación del barrio de <strong>Canido, en Ferrol</strong>: de zona degradada y en declive demográfico a referente del arte urbano nacional e internacional. El eje central es el festival de las Meninas, que cada año lleva cientos de intervenciones artísticas inspiradas en el cuadro de Velázquez a las fachadas y escaleras del barrio.</p>
+      <p>El reportaje explora cómo la <strong>participación vecinal activa</strong> fue la clave del éxito: los propios residentes cedieron sus paredes, se implicaron en la organización y convirtieron el festival en un símbolo de orgullo comunitario. Se recogen voces de artistas participantes, vecinos históricos y gestores culturales.</p>
+      <p>El trabajo incluye <strong>fotografía propia</strong> tomada durante la cobertura del festival, análisis del impacto en el turismo local y reflexión sobre el poder del arte como herramienta de regeneración urbana.</p>
+      <div class="modal-links">
+        <a class="lp" href="https://canidomeninas.wixsite.com/misitio" target="_blank">Web completa del proyecto</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: El BBCA -->
+<div class="modal-overlay" id="modal-bbca" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('modal-bbca')" aria-label="Cerrar">✕</button>
+    <img class="modal-hero" src="https://static.wixstatic.com/media/9e9951_6f1ebdd3e8c2461294abeccf7e46371a~mv2.jpg/v1/fill/w_800,h_480,al_c,q_85,enc_avif,quality_auto/IMG_20250427_200142_295.jpg" alt="El BBCA" />
+    <div class="modal-content">
+      <span class="tag">Redacción · Webmaster</span>
+      <h2>El BBCA</h2>
+      <p>Trabajo periodístico centrado en el <strong>Baloncesto Base Costa Ártabra (BBCA)</strong>, con especial protagonismo para el equipo senior femenino. El proyecto combina crónica deportiva, reportaje de largo aliento y diseño web, construyendo un espacio informativo propio para el club.</p>
+      <p>La investigación recoge la <strong>historia del club</strong> desde sus orígenes, su arraigo en la comarca coruñesa y el papel decisivo que ha tenido el programa de base en la formación de jugadoras que han llegado a competir en categorías nacionales. Se incluyen <strong>entrevistas en profundidad</strong> con jugadoras, cuerpo técnico y directiva.</p>
+      <p>El apartado de storytelling visual integra fotografía de partido y retratos de las jugadoras, buscando humanizar el deporte de base femenino y visibilizar un proyecto que habitualmente queda fuera del foco mediático.</p>
+      <div class="modal-links">
+        <a class="lp" href="https://lauraalleguevillar.wixsite.com/bbca" target="_blank">Web completa del proyecto</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Ferro, fío e fuste -->
+<div class="modal-overlay" id="modal-ferro" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('modal-ferro')" aria-label="Cerrar">✕</button>
+    <img class="modal-hero" src="https://static.wixstatic.com/media/9e9951_942505767fe74945b0718f6801cae1d9~mv2.jpg/v1/fill/w_800,h_480,al_c,q_85,enc_avif,quality_auto/bosques-gallegos-Monte-Aloia.jpg" alt="Ferro, fío e fuste" />
+    <div class="modal-content">
+      <span class="tag">Fotografía · Montaje · Redacción</span>
+      <h2>Ferro, fío e fuste</h2>
+      <p>Proyecto cultural digital dedicado a <strong>rescatar y preservar los oficios tradicionales de Galicia</strong>: la agricultura de montaña, la ganadería extensiva, la marisquería artesanal y la carpintería rural. El título alude a los tres materiales primarios de la vida campesina gallega — el hierro, el hilo y la madera —, símbolo de trabajo, resistencia y memoria.</p>
+      <p>El trabajo funciona como un <strong>archivo de memoria colectiva</strong>: recoge testimonios de personas mayores que ejercieron estos oficios durante décadas, en muchos casos ya sin relevo generacional. Las entrevistas se acompañan de fotografía documental y montaje audiovisual propio.</p>
+      <p>El proyecto aspira a convertirse en un <strong>patrimonio cultural inmaterial accesible</strong>, que ponga en valor el conocimiento práctico de las generaciones anteriores y genere conciencia sobre la desaparición silenciosa de estos saberes en el mundo rural gallego.</p>
+      <div class="modal-links">
+        <a class="lp" href="https://georgeprimevideo.wixsite.com/ferrofioefuste" target="_blank">Web completa del proyecto</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODALES EXPERIENCIA ===================== -->
+
+<!-- Modal: Tiempo Extra -->
+<div class="modal-overlay" id="modal-tiempo-extra" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('modal-tiempo-extra')" aria-label="Cerrar">✕</button>
+    <img class="modal-hero" src="tiempo-extra.png" alt="Tiempo Extra" />
+    <div class="modal-content">
+      <span class="tag">Tiempo Extra · 2024 — Actualidad</span>
+      <h2>Análisis y contenidos digitales de fútbol</h2>
+      <p>Colaboración continua con un <strong>medio digital especializado en fútbol</strong>, orientado a la cobertura informativa, analítica y contextual de la Primera y Segunda División, sin dejar de lado el seguimiento de categorías inferiores y fútbol de base, lo que permite ofrecer una visión global y transversal del panorama futbolístico nacional.</p>
+      <p>Una parte fundamental del trabajo consiste en la <strong>elaboración de análisis individuales de jugadores</strong>: rendimiento a lo largo de la temporada, características técnicas, físicas y tácticas, rol dentro del equipo y capacidad para marcar diferencias en distintos contextos de partido. Estos análisis abarcan tanto futbolistas consolidados en la élite como jugadores emergentes de categorías inferiores, con especial atención a su progresión, impacto competitivo y proyección futura.</p>
+      <p>Asimismo, se desarrollan <strong>contenidos sobre premios individuales y reconocimientos</strong> — mejor jugador, máximo goleador, portero más destacado u otras distinciones —, construidos a partir del análisis estadístico, la regularidad, la influencia real en el juego y la comparación con otros futbolistas de la misma competición o posición.</p>
+      <p>También se realizan <strong>análisis de partidos y equipos</strong>: aspectos tácticos, planteamientos iniciales, ajustes durante el encuentro, funcionamiento colectivo, fortalezas y debilidades estructurales, así como dinámicas positivas o negativas a lo largo de la temporada. Este enfoque permite contextualizar los resultados dentro de procesos más amplios, ayudando al lector a comprender por qué suceden determinadas cosas en el campo.</p>
+      <p>La colaboración se caracteriza por una apuesta clara por el <strong>análisis interpretativo del fútbol</strong>, combinando observación directa, conocimiento del juego y contexto competitivo, con el objetivo de ofrecer contenidos de valor añadido para aficionados que buscan una lectura más profunda y argumentada de la actualidad futbolística.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Radio Marca Coruña -->
+<div class="modal-overlay" id="modal-radio-marca" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('modal-radio-marca')" aria-label="Cerrar">✕</button>
+    <img class="modal-hero" src="radio-marca.png" alt="Radio Marca Coruña" />
+    <div class="modal-content">
+      <span class="tag">Radio Marca Coruña · Junio 2025 — Octubre 2025</span>
+      <h2>Analista deportiva en Radio Marca Coruña</h2>
+      <p>Intervenciones periódicas en <strong>Radio Marca Coruña</strong> como analista especializada en la actualidad del <strong>Racing de Ferrol</strong>, aportando contenidos de carácter informativo y analítico dentro de la programación deportiva de la emisora.</p>
+      <p>La participación se centró especialmente en el <strong>seguimiento de la pretemporada</strong>: estado físico del equipo, evolución del modelo de juego, propuestas tácticas del cuerpo técnico y sensaciones de las distintas fases de preparación antes del inicio de la competición oficial.</p>
+      <p>Asimismo, se desarrollaron <strong>análisis detallados sobre el mercado de fichajes</strong>, valorando tanto las incorporaciones como las salidas desde una perspectiva deportiva y estratégica: encaje de los nuevos jugadores en el sistema, rendimiento esperado según trayectoria y características, y coherencia de la planificación deportiva en relación con los objetivos del club.</p>
+      <p>También se comentaron y analizaron los <strong>partidos disputados por el Racing de Ferrol</strong> — amistosos y encuentros oficiales —, realizando lecturas tácticas, evaluaciones del rendimiento colectivo e individual y contextualización de los resultados dentro de la temporada. Las intervenciones buscaban ofrecer al oyente un análisis riguroso y comprensible, contribuyendo a enriquecer el debate y la información deportiva en la emisora.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: La Voz de Galicia -->
+<div class="modal-overlay" id="modal-voz-galicia" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('modal-voz-galicia')" aria-label="Cerrar">✕</button>
+    <img class="modal-hero" src="voz-galicia.png" alt="La Voz de Galicia" />
+    <div class="modal-content">
+      <span class="tag">La Voz de Galicia · Verano 2025</span>
+      <h2>Reportajes y entrevistas en La Voz de Galicia</h2>
+      <p>Colaboración en la edición de Ferrol de <strong>La Voz de Galicia</strong>, abarcando dos grandes áreas: <strong>información deportiva</strong> y <strong>periodismo local</strong>. En el apartado deportivo, se cubrió de forma continuada la actualidad del Racing de Ferrol, elaborando piezas informativas, reportajes en profundidad y entrevistas a protagonistas del club —jugadores, cuerpo técnico y entorno— con un enfoque analítico y contextual.</p>
+      <p>En la <strong>sección local</strong>, se desarrollaron reportajes centrados en la vida social, cultural y económica de Ferrol y su comarca, dando voz a colectivos vecinales, instituciones, profesionales y ciudadanos anónimos. Los trabajos abordaron temas como iniciativas culturales, proyectos educativos, problemáticas urbanas, memoria histórica o eventos relevantes para la comunidad, combinando trabajo de campo, contraste de fuentes y un enfoque narrativo adaptado al periodismo local.</p>
+      <p>El trabajo incluyó la realización de <strong>entrevistas en profundidad, crónicas, reportajes interpretativos y piezas de contexto</strong>, manteniendo en todo momento los estándares editoriales del medio y la disciplina que exige publicar bajo firma en un diario de referencia del noroeste de España.</p>
+      <div class="modal-gallery">
+        <img src="https://static.wixstatic.com/media/9e9951_153e00724cc241b5a04f5e5bf839c71a~mv2.png/v1/fill/w_590,h_852,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Captura%20de%20pantalla%202025-12-27%20185111.png" data-fullsrc="https://static.wixstatic.com/media/9e9951_153e00724cc241b5a04f5e5bf839c71a~mv2.png/v1/fit/w_1800,h_2600,al_c,q_100,enc_avif,quality_auto/Captura%20de%20pantalla%202025-12-27%20185111.png" alt="Ejemplo La Voz de Galicia 1" onclick="openImageLightbox(this.dataset.fullsrc || this.src, this.alt)" />
+        <img src="https://static.wixstatic.com/media/9e9951_1c3d0a56424d42ee938879b8ae4a09ba~mv2.png/v1/fill/w_608,h_852,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Captura%20de%20pantalla%202025-12-27%20184802.png" data-fullsrc="https://static.wixstatic.com/media/9e9951_1c3d0a56424d42ee938879b8ae4a09ba~mv2.png/v1/fit/w_1800,h_2600,al_c,q_100,enc_avif,quality_auto/Captura%20de%20pantalla%202025-12-27%20184802.png" alt="Ejemplo La Voz de Galicia 2" onclick="openImageLightbox(this.dataset.fullsrc || this.src, this.alt)" />
+        <img src="https://static.wixstatic.com/media/9e9951_66fedbcbc504472c90d7a0ada9847be6~mv2.png/v1/fill/w_590,h_836,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Captura%20de%20pantalla%202025-12-28%20194211.png" data-fullsrc="https://static.wixstatic.com/media/9e9951_66fedbcbc504472c90d7a0ada9847be6~mv2.png/v1/fit/w_1800,h_2550,al_c,q_100,enc_avif,quality_auto/Captura%20de%20pantalla%202025-12-28%20194211.png" alt="Ejemplo La Voz de Galicia 3" onclick="openImageLightbox(this.dataset.fullsrc || this.src, this.alt)" />
+        <img src="https://static.wixstatic.com/media/9e9951_2d6077aa92964f6db2045ba1671cf564~mv2.png/v1/fill/w_590,h_836,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Captura%20de%20pantalla%202025-12-28%20194235.png" data-fullsrc="https://static.wixstatic.com/media/9e9951_2d6077aa92964f6db2045ba1671cf564~mv2.png/v1/fit/w_1800,h_2550,al_c,q_100,enc_avif,quality_auto/Captura%20de%20pantalla%202025-12-28%20194235.png" alt="Ejemplo La Voz de Galicia 4" onclick="openImageLightbox(this.dataset.fullsrc || this.src, this.alt)" />
+        <img src="https://static.wixstatic.com/media/9e9951_de72d10929df4647bad2f3442668412a~mv2.png/v1/fill/w_590,h_836,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Captura%20de%20pantalla%202025-12-28%20194526.png" data-fullsrc="https://static.wixstatic.com/media/9e9951_de72d10929df4647bad2f3442668412a~mv2.png/v1/fit/w_1800,h_2550,al_c,q_100,enc_avif,quality_auto/Captura%20de%20pantalla%202025-12-28%20194526.png" alt="Ejemplo La Voz de Galicia 5" onclick="openImageLightbox(this.dataset.fullsrc || this.src, this.alt)" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Quincemil -->
+<div class="modal-overlay" id="modal-quincemil" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('modal-quincemil')" aria-label="Cerrar">✕</button>
+    <img class="modal-hero" src="https://static.wixstatic.com/media/9e9951_1e9f2fec693a4b81809f3cdd62a96560~mv2.jpg/v1/crop/x_0,y_12,w_200,h_181/fill/w_280,h_251,al_c,lg_1,q_80,enc_avif,quality_auto/OIP.jpg" alt="Quincemil" style="object-fit: contain; background: #fff; padding: 20px;" />
+    <div class="modal-content">
+      <span class="tag">Quincemil · Febrero 2026 — Actualidad</span>
+      <h2>Redactora de actualidad local en Quincemil</h2>
+      <p>Colaboración con <strong>Quincemil</strong>, periódico digital gallego centrado en la actualidad de distintas comarcas de Galicia. Mi labor consiste en seguir la actualidad local, contrastar información y transformarla en piezas periodísticas claras, rigurosas y comprensibles para los lectores.</p>
+      <p>La mayor parte del trabajo se centra en la comarca de <strong>Ferrolterra</strong>: actualidad municipal, sucesos, iniciativas sociales, eventos culturales, actividad económica y otros temas que afectan directamente a la ciudadanía de la zona. Esto implica mantenerme atenta a la evolución de los acontecimientos, consultar diversas fuentes y estructurar la información de forma ágil para que pueda ser publicada con rapidez y precisión.</p>
+      <p>Realizo tareas habituales del trabajo periodístico: <strong>búsqueda y verificación de datos, redacción de titulares y entradillas, organización de la información en formato noticioso</strong> y adaptación del contenido al estilo editorial del medio. Esta colaboración me permite desarrollar experiencia en el periodismo digital y en la cobertura informativa de proximidad, donde la rapidez de publicación y la precisión de los datos son especialmente importantes.</p>
+      <div class="modal-links">
+        <a class="lp" href="https://www.elespanol.com/autor/laura-allegue/?utm_cmp_rs=authorpage" target="_blank">Ver reportajes publicados</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="image-lightbox" id="image-lightbox" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+  <button class="image-lightbox-close" onclick="closeImageLightbox()" aria-label="Cerrar imagen ampliada">✕</button>
+  <img id="image-lightbox-content" src="" alt="" />
+</div>
+
+<script>
+  /* Reveal on scroll */
+  const io = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); } }),
+    { threshold: 0.1 }
+  );
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  /* Modales */
+  function openModal(id) {
+    const m = document.getElementById(id);
+    if (!m) return;
+    m.classList.add("open");
+    document.body.style.overflow = "hidden";
+    m.focus();
+  }
+  function closeModal(id) {
+    const m = document.getElementById(id);
+    if (!m) return;
+    m.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+  function openImageLightbox(src, alt) {
+    const lightbox = document.getElementById("image-lightbox");
+    const image = document.getElementById("image-lightbox-content");
+    if (!lightbox || !image) return;
+    image.src = src;
+    image.alt = alt || "Imagen ampliada";
+    lightbox.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeImageLightbox() {
+    const lightbox = document.getElementById("image-lightbox");
+    const image = document.getElementById("image-lightbox-content");
+    if (!lightbox || !image) return;
+    lightbox.classList.remove("open");
+    image.src = "";
+    image.alt = "";
+    if (!document.querySelector(".modal-overlay.open")) {
+      document.body.style.overflow = "";
+    }
+  }
+  /* Cerrar al hacer clic fuera del cuadro */
+  document.querySelectorAll(".modal-overlay").forEach(overlay => {
+    overlay.addEventListener("click", e => {
+      if (e.target === overlay) closeModal(overlay.id);
+    });
+  });
+  document.getElementById("image-lightbox").addEventListener("click", e => {
+    if (e.target.id === "image-lightbox") closeImageLightbox();
+  });
+  /* Cerrar con Escape */
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+      if (document.getElementById("image-lightbox").classList.contains("open")) {
+        closeImageLightbox();
+        return;
+      }
+      document.querySelectorAll(".modal-overlay.open").forEach(m => closeModal(m.id));
+    }
+  });
+</script>
+</body>
+</html>
